@@ -11,6 +11,9 @@ const skills = [
     ["Prisma", 95],
     ["NextJs", 90],
     ["Docker", 85],
+    ["IA", 85],
+    ["Arduino", 75],
+    ["Automação", 80],
 ];
 const SkilsItems = () => {
     skills.map((skil) => {

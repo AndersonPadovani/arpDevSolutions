@@ -5,6 +5,7 @@
 
     /* Modules */
     "module": "ES2022" /* Gerar código de módulos ECMAScript, compatível com navegadores modernos. */,
+    "rootDir": "./src",
     "outDir": "./dist" /* Especificar a pasta de saída para os arquivos compilados. */,
 
     /* Interop Constraints */

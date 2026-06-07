@@ -5,14 +5,25 @@ const CopyEmail = () => {
 
   copyButton?.addEventListener("click", (event) => {
     event.preventDefault();
-    textEmail!.style.color = "green";
-    labelCopy.style.display = "flex";
+    
+    // Add success state to text
+    textEmail?.classList.add("text-green-600", "dark:text-green-400");
+    
+    // Show label
+    if (labelCopy) {
+      labelCopy.classList.remove("hidden");
+      labelCopy.classList.add("flex");
+    }
 
-    navigator.clipboard.writeText(textEmail!.innerText);
+    navigator.clipboard.writeText(textEmail?.innerText || "");
 
     setTimeout(() => {
-      labelCopy.style.display = "none";
-      textEmail!.style.color = "black";
+      // Revert state
+      if (labelCopy) {
+        labelCopy.classList.add("hidden");
+        labelCopy.classList.remove("flex");
+      }
+      textEmail?.classList.remove("text-green-600", "dark:text-green-400");
     }, 2000);
   });
 };

@@ -1,39 +1,89 @@
 import WorkerInfo from "../component/worker/worker.js";
+const CACHE_KEY = "github_portfolio_cache";
+const CACHE_EXPIRATION = 60 * 60 * 1000; // 1 hour
 const GetReposGit = async () => {
-    function setErrorGit(isError) {
+    function setErrorGit(isError, message) {
         const error = document.getElementById("errorGit");
+        if (message)
+            error.innerText = message;
         isError ? error.classList.remove("hidden") : error.classList.add("hidden");
     }
-    const apiGitUrl = "https://api.github.com/users/AndersonPadovani/repos";
-    // const apiGitUrl = "https://api.github.com/users/AndersonPadovani/repo"; //Dev Mode, to limit api git error
-    const data = await fetch(apiGitUrl);
-    const repos = await data.json();
-    if (!repos || data.status != 200) {
-        setErrorGit(true);
-        return 1;
-    }
-    repos.map(async (iten) => {
-        if (iten.stargazers_count <= 0) {
+    // 1. Try to load from cache
+    const cached = localStorage.getItem(CACHE_KEY);
+    if (cached) {
+        const parsedCache = JSON.parse(cached);
+        const now = Date.now();
+        if (now - parsedCache.timestamp < CACHE_EXPIRATION) {
+            console.log("Loading repositories from cache...");
+            parsedCache.repos.forEach((repo) => {
+                WorkerInfo({
+                    infoWorker: repo.description,
+                    srcImgWorke: repo.thumb,
+                    srcWorkerTech: repo.languages,
+                    titleWorke: repo.name,
+                    repoUrl: repo.html_url,
+                });
+            });
             return;
         }
-        const languages = await getLanguageNames(iten.languages_url);
-        WorkerInfo({
-            infoWorker: iten.description,
-            // srcImgWorke: !iten.private ? "emconstrução" : iten.name,
-            srcImgWorke: (await thumbsExists(iten.name)) ? iten.name : "emconstrução",
-            srcWorkerTech: languages,
-            titleWorke: iten.name,
-            repoUrl: iten.html_url,
-        });
-    });
+    }
+    // 2. Fallback to API
+    console.log("Fetching repositories from GitHub API...");
+    const apiGitUrl = "https://api.github.com/users/AndersonPadovani/repos";
+    try {
+        const response = await fetch(apiGitUrl);
+        if (response.status === 403) {
+            setErrorGit(true, "Limite de requisições atingido. Tente novamente em 1 hora.");
+            return;
+        }
+        if (!response.ok) {
+            setErrorGit(true);
+            return;
+        }
+        const repos = await response.json();
+        const processedRepos = [];
+        // Filter and process repos
+        for (const item of repos) {
+            if (item.stargazers_count <= 0)
+                continue;
+            const languages = await getLanguageNames(item.languages_url);
+            const thumb = (await thumbsExists(item.name)) ? item.name : "emconstrução";
+            const repoData = {
+                name: item.name,
+                html_url: item.html_url,
+                description: item.description,
+                stargazers_count: item.stargazers_count,
+                languages: languages,
+                thumb: thumb,
+            };
+            processedRepos.push(repoData);
+            WorkerInfo({
+                infoWorker: repoData.description,
+                srcImgWorke: repoData.thumb,
+                srcWorkerTech: repoData.languages,
+                titleWorke: repoData.name,
+                repoUrl: repoData.html_url,
+            });
+        }
+        // 3. Save to cache
+        const cacheData = {
+            timestamp: Date.now(),
+            repos: processedRepos,
+        };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
+    }
+    catch (error) {
+        console.error("Error fetching repos:", error);
+        setErrorGit(true);
+    }
 };
 async function thumbsExists(imagePath) {
     try {
         const response = await fetch(`./src/img/thumbs/${imagePath}.png`);
-        return response.ok; // Retorna true se a imagem foi carregada com sucesso
+        return response.ok;
     }
     catch (error) {
-        return false; // Retorna false se houve erro no carregamento
+        return false;
     }
 }
 async function getLanguageNames(languageUrl) {
@@ -48,7 +98,7 @@ async function getLanguageNames(languageUrl) {
         return languages;
     }
     catch (error) {
-        return [""];
+        return ["git"];
     }
 }
 export default GetReposGit;

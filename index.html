@@ -1,311 +1,191 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ARP Dev Solutions</title>
+    <title>ARP Dev Solutions | Full-Stack Developer</title>
+    <meta name="description" content="Soluções digitais personalizadas, APIs robustas e interfaces interativas." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lato&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap"
       rel="stylesheet"
     />
+    
+    <!-- Base Styles -->
     <link href="./src/css/output.css" rel="stylesheet" />
-    <link rel="stylesheet" href="./src/css/card.css" />
-    <link
-      rel="stylesheet"
-      href="./src//component//progresSkills/skillProgress.css"
-    />
-    <link rel="stylesheet" href="./src/css/animateName.css" />
-    <link rel="stylesheet" href="./src/css/responsive.css" />
-    <link rel="stylesheet" href="./src/css/index.css" />
   </head>
-  <body class="bg-color-background">
-    <main
-      class="flex flex-col w-full items-center overflow-x-hidden h-max gap-5"
-    >
-      <nav
-        id="top"
-        class="flex w-2/3 h-28 items-center justify-center phone:justify-between"
-      >
-        <img
-          src="./src/img/Logo-ArpDevSolution.svg"
-          alt="ARP Dev Solutions Logo"
-          class="hidden desktop:block"
-        />
-        <ul
-          class="flex flex-row w-full items-center justify-center gap-4 tablet:8 desktop:gap-10"
-        >
-          <li class="list-none text-xl font-semibold">
-            <a href="#secHome" class="text-color-text">HOME</a>
-          </li>
-          <li class="list-none text-xl font-semibold">
-            <a href="#secTecnologic" class="text-color-text">TECNOLOGIAS</a>
-          </li>
-          <li class="list-none text-xl font-semibold">
-            <a href="#secWorks" class="text-color-text">WORKS</a>
-          </li>
-        </ul>
+  <body class="selection:bg-primary-500 selection:text-white">
+    
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 border-b border-white/10 glass">
+      <nav id="top" class="container mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="#secHome" class="flex items-center gap-2 group">
+          <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center text-white font-display font-bold text-xl transition-transform group-hover:scale-110">A</div>
+          <span class="font-display font-bold text-xl tracking-tighter hidden xs:block">
+            ARP <span class="text-primary-600">Dev</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-8">
+          <ul class="hidden md:flex items-center gap-8 font-medium text-sm">
+            <li><a href="#secHome" class="hover:text-primary-500 transition-colors uppercase tracking-widest">Home</a></li>
+            <li><a href="#secTecnologic" class="hover:text-primary-500 transition-colors uppercase tracking-widest">Tecnologias</a></li>
+            <li><a href="#secWorks" class="hover:text-primary-500 transition-colors uppercase tracking-widest">Works</a></li>
+          </ul>
+
+          <div class="flex items-center gap-4 border-l border-white/20 pl-4">
+            <button id="themeToggle" class="p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="Trocar tema">
+              <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+              <svg id="moonIcon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+            <a href="https://github.com/AndersonPadovani" target="_blank" class="hidden sm:block px-4 py-2 bg-primary-600 text-white rounded-full font-semibold text-sm hover:bg-primary-700 transition-all hover:shadow-lg hover:shadow-primary-500/30">
+              GitHub
+            </a>
+          </div>
+        </div>
       </nav>
+    </header>
 
-      <section
-        id="secHome"
-        class="flex w-full flex-col-reverse tablet:flex-row justify-around phone:items-center desktop:items-center phone:w-2/3 min-h-screen"
-      >
-        <div
-          class="flex flex-col items-center desktop:items-start desktop:justify-around h-auto gap-12"
-        >
-          <div class="w-[90%]">
-            <h4 class="font-semibold text-sm">DESENVOLVEDOR FULL-STACK</h4>
-            <div class="wrapper">
-              <svg class="min-w-[37.5rem] h-full">
-                <text
-                  x="25%"
-                  y="30%"
-                  dy="2rem"
-                  text-anchor="middle"
-                  class="phone:hidden text-[1.5rem] phone:text-4xl font-black"
-                >
-                  Anderson Ramos Padovani
-                </text>
-
-                <text
-                  x="35%"
-                  y="30%"
-                  dy="2rem"
-                  text-anchor="middle"
-                  class="hidden phone:flex text-[1.5rem] phone:text-4xl font-black"
-                >
-                  Anderson Ramos Padovani
-                </text>
-              </svg>
+    <main class="pt-20">
+      
+      <!-- Hero Section -->
+      <section id="secHome" class="relative min-h-[90vh] flex items-center overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div class="space-y-8 animate-fade-in">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/10 text-primary-600 dark:text-primary-400 font-semibold text-xs tracking-wider uppercase border border-primary-500/20">
+              <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+              Desenvolvedor Full-Stack
+            </div>
+            
+            <div class="space-y-4">
+              <h1 class="text-5xl lg:text-7xl font-display font-extrabold leading-[1.1]">
+                Anderson <br/>
+                <span class="text-primary-600">Padovani</span>
+              </h1>
+              <p class="text-lg text-muted-foreground max-w-xl leading-relaxed">
+                Fundador da **ARP Dev Solutions**, especialista em transformar ideias em realidade através de APIs robustas e interfaces interativas de alta performance.
+              </p>
             </div>
 
-            <p class="font-semibold break-words">
-              Sou Anderson Padovani, fundador da ARP Dev Solutions,
-              especializado em desenvolvimento Full Stack. Ofereço soluções
-              digitais personalizadas que vão desde a criação de APIs robustas
-              até o design de interfaces interativas. Com foco em inovação e
-              eficiência, trabalho para transformar suas ideias em realidade,
-              impulsionando o sucesso dos meus clientes através de tecnologia de
-              ponta e compromisso com a qualidade.
-            </p>
-          </div>
-          <div class="flex flex-col items-center">
-            <div class="flex relative">
-              <button
-                class="w-14 h-14 bg-no-repeat bg-center bg-cover bg-[url('../img/icons/email.png')] rounded-l-md border border-black"
-              ></button>
-              <span
-                id="emailText"
-                class="flex justify-center items-center w-80 h-14 bg-[rgba(10,10,10,0.3)] border border-black font-bold text-lg"
-              >
-                andersonpadovani@protonmail.com
-              </span>
-              <button
-                id="btCopy"
-                class="w-14 h-14 bg-no-repeat bg-center bg-cover bg-[url('../img/icons/copy.png')] rounded-r-md border border-black cursor-pointer"
-              ></button>
-              <label
-                class="labelCopy hidden absolute right-[-90px] top-2 items-center justify-center text-smoke font-bold bg-green-600 rounded-lg px-3 py-1"
-                for="btCopy"
-                >COPIADO</label
-              >
-            </div>
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+              <div class="relative group">
+                <div class="flex items-center overflow-hidden rounded-xl border border-input bg-card shadow-sm group-hover:border-primary-500/50 transition-colors">
+                  <div class="p-4 bg-muted border-r border-input">
+                    <img src="./src/img/icons/email.png" alt="" class="w-5 h-5 opacity-70 dark:invert">
+                  </div>
+                  <span id="emailText" class="px-6 py-4 font-medium text-sm">andersonpadovani@protonmail.com</span>
+                  <button id="btCopy" class="p-4 hover:bg-primary-500 hover:text-white transition-all cursor-pointer border-l border-input" aria-label="Copiar email">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 002-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                  </button>
+                </div>
+                <label class="labelCopy hidden absolute left-1/2 -translate-x-1/2 -top-10 px-3 py-1 bg-green-600 text-white text-xs font-bold rounded shadow-lg animate-bounce">
+                  COPIADO!
+                </label>
+              </div>
 
-            <div class="socialIcons flex gap-4 mt-4">
-              <a
-                href="https://www.linkedin.com/in/anderson-padovani-047266180/"
-                class="w-12 h-12 bg-[url('../img/icons/linkedin.svg')] bg-cover bg-center cursor-pointer hover:scale-110 transition-transform"
-                target="_blank"
-              ></a>
-              <a
-                href="https://github.com/AndersonPadovani"
-                class="w-12 h-12 bg-[url('../img/icons/github.svg')] bg-cover bg-center cursor-pointer hover:scale-110 transition-transform"
-                target="_blank"
-              ></a>
-              <a
-                href="https://www.facebook.com/?locale=pt_BR"
-                class="w-12 h-12 bg-[url('../img/icons/facebook.svg')] bg-cover bg-center cursor-pointer hover:scale-110 transition-transform"
-                target="_blank"
-              ></a>
-              <a
-                href="https://api.whatsapp.com/send/?phone=5545999530893"
-                class="w-12 h-12 bg-[url('../img/icons/whatsapp.svg')] bg-cover bg-center cursor-pointer hover:scale-110 transition-transform"
-                target="_blank"
-              ></a>
+              <div class="flex items-center gap-3">
+                <a href="https://www.linkedin.com/in/anderson-padovani-047266180/" target="_blank" class="p-3 rounded-xl border border-input hover:border-primary-500 hover:bg-primary-500/5 transition-all" aria-label="LinkedIn">
+                   <img src="./src/img/icons/linkedin.svg" alt="LinkedIn" class="w-5 h-5">
+                </a>
+                <a href="https://github.com/AndersonPadovani" target="_blank" class="p-3 rounded-xl border border-input hover:border-primary-500 hover:bg-primary-500/5 transition-all" aria-label="GitHub">
+                   <img src="./src/img/icons/github.svg" alt="GitHub" class="w-5 h-5 dark:invert">
+                </a>
+                <a href="https://api.whatsapp.com/send/?phone=5545999530893" target="_blank" class="p-3 rounded-xl border border-input hover:border-primary-500 hover:bg-primary-500/5 transition-all" aria-label="WhatsApp">
+                   <img src="./src/img/icons/whatsapp.svg" alt="WhatsApp" class="w-5 h-5">
+                </a>
+              </div>
             </div>
           </div>
-        </div>
 
-        <img
-          class="max-h-[28rem]"
-          src="./src/img/developerAction.svg"
-          alt="imagen ilustrativa"
-        />
-      </section>
-
-      <section
-        id="secTecnologic"
-        class="tecnologic flex flex-col items-center w-ful min-h-max bg-dark-blue bg-color-background-black"
-      >
-        <div class="tec flex flex-col items-center w-full min-h-max">
-          <h1
-            class="mt-4 text-4xl font-semibold text-whitesmoke text-slate-300"
-          >
-            &lt;Tecnologias /&gt;
-          </h1>
-          <div
-            id="infoIcon"
-            class="flex flex-row flex-wrap w-full min-h-max items-center justify-center gap-8 my-10"
-          >
-            <img
-              class="w-16 cursor-pointer transition-transform transform hover:scale-110"
-              id="GITHUB"
-              src="./src/img/icons/github.svg"
-              alt="GITHUB"
-            />
-            <img
-              class="w-16 cursor-pointer transition-transform transform hover:scale-110"
-              id="JAVA"
-              src="./src/img/icons/Java.svg"
-              alt="JAVA"
-            />
-            <img
-              class="w-16 cursor-pointer transition-transform transform hover:scale-110"
-              id="JAVASCRIPT"
-              src="./src/img/icons/JavaScript.svg"
-              alt="JAVASCRIPT"
-            />
-            <img
-              class="infoActive w-16 cursor-pointer transition-transform transform hover:scale-110"
-              id="PYTHON"
-              src="./src/img/icons/Python.svg"
-              alt="PYTHON"
-            />
-            <img
-              class="w-16 cursor-pointer transition-transform transform hover:scale-110"
-              id="REACT"
-              src="./src/img/icons/React.svg"
-              alt="REACT"
-            />
-            <img
-              class="w-16 cursor-pointer transition-transform transform hover:scale-110"
-              id="SQL"
-              src="./src/img/icons/SQL.svg"
-              alt="SQL"
-            />
-            <img
-              class="w-16 cursor-pointer transition-transform transform hover:scale-110"
-              id="NODEJS"
-              src="./src/img/icons/nodejs.svg"
-              alt="NODEJS"
-            />
-          </div>
-
-          <div id="infoText" class="w-2/3 text-center font-semibold">
-            <span id="javascript" class="hidden">
-              JavaScript é uma linguagem fundamental para o desenvolvimento web,
-              permitindo interatividade dinâmica em páginas da web, melhorando a
-              experiência do usuário e viabilizando aplicativos web modernos.
-            </span>
-            <span id="github" class="hidden">
-              O GitHub é uma plataforma de hospedagem de código amplamente
-              utilizada por desenvolvedores. Ele permite o armazenamento,
-              colaboração, controle de versão e rastreamento de projetos de
-              software, facilitando o trabalho em equipe e a contribuição para
-              projetos de código aberto.
-            </span>
-            <span id="java" class="hidden">
-              Java é uma linguagem de programação de alto nível amplamente usada
-              para desenvolver aplicativos diversos. Ela é conhecida por sua
-              portabilidade, segurança e capacidade de criar software escalável
-              e robusto.
-            </span>
-            <span id="python">
-              Python é uma linguagem de programação versátil e de alto nível. É
-              usada para desenvolver aplicativos, scripts e soluções de IA, com
-              sintaxe clara e ampla biblioteca padrão, tornando-a popular entre
-              desenvolvedores e cientistas de dados.
-            </span>
-            <span id="react" class="hidden">
-              React é uma biblioteca JavaScript amplamente usada para
-              desenvolver interfaces de usuário interativas em aplicativos web.
-              Ela permite criar componentes reutilizáveis, facilitando o
-              desenvolvimento de interfaces dinâmicas e responsivas.
-            </span>
-            <span id="sql" class="hidden">
-              SQL (Structured Query Language) é uma linguagem de programação
-              usada para gerenciar e manipular bancos de dados relacionais. Ela
-              permite a criação, consulta, atualização e exclusão de dados em
-              sistemas de gerenciamento de banco de dados.
-            </span>
-            <span id="nodejs" class="hidden">
-              O Node.js é um framework que permite a criação de APIs, aplicações
-              de chat e microsserviços. Possui facilidade em seu aprendizado e
-              utiliza o JavaScript para executar essa linguagem pelo lado do
-              servidor. Ele é recomendado para ser utilizado em conjunto com
-              bancos de dados relacionais, tais como MySQL, PostgreSQL.
-            </span>
-          </div>
-
-          <div class="flex flex-col min-h-max gap-14 mt-20 w-2/3 items-center">
-            <h1
-              class="mt-4 text-4xl font-semibold text-whitesmoke text-slate-300"
-            >
-              &lt;Skills Levels /&gt;
-            </h1>
-            <div
-              id="skills"
-              class="flex flex-wrap min-h-max gap-5 items-center justify-center"
-            ></div>
-            <!-- progress skill list -->
+          <div class="relative hidden md:block animate-slide-up">
+            <div data-parallax="0.2" class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary-500/10 blur-[120px] rounded-full"></div>
+            <div data-parallax="0.1" class="absolute -z-10 top-1/4 right-0 w-64 h-64 bg-indigo-500/10 blur-[100px] rounded-full"></div>
+            <img data-parallax="0.05" src="./src/img/developerAction.svg" alt="Developer Action" class="relative z-10 w-full max-w-lg mx-auto drop-shadow-2xl">
           </div>
         </div>
       </section>
 
-      <section
-        id="secWorks"
-        class="works flex flex-col items-center justify-center h-auto w-full py-16 gap-16"
-      >
-        <div id="errorGit" class="hidden text-red-500 text-xl font-bold">
-          Desculpa, não conseguimos buscar nenhum repositório no GitHub!
+      <!-- Technologies Section -->
+      <section id="secTecnologic" class="py-24 bg-muted/50">
+        <div class="container mx-auto px-6 space-y-16">
+          <div class="text-center space-y-4">
+            <h2 class="text-4xl lg:text-5xl">&lt;Tecnologias /&gt;</h2>
+            <p class="text-muted-foreground max-w-2xl mx-auto">Stack moderna e ferramentas de ponta para entregar resultados excepcionais.</p>
+          </div>
+
+          <div id="infoIcon" class="flex flex-wrap justify-center gap-10">
+            <img class="w-16 h-16 grayscale hover:grayscale-0 hover:scale-110 cursor-pointer transition-all duration-300" id="GITHUB" src="./src/img/icons/github.svg" alt="GITHUB">
+            <img class="w-16 h-16 grayscale hover:grayscale-0 hover:scale-110 cursor-pointer transition-all duration-300" id="JAVA" src="./src/img/icons/Java.svg" alt="JAVA">
+            <img class="w-16 h-16 grayscale hover:grayscale-0 hover:scale-110 cursor-pointer transition-all duration-300" id="JAVASCRIPT" src="./src/img/icons/JavaScript.svg" alt="JAVASCRIPT">
+            <img class="w-16 h-16 grayscale hover:grayscale-0 hover:scale-110 cursor-pointer transition-all duration-300" id="PYTHON" src="./src/img/icons/Python.svg" alt="PYTHON">
+            <img class="w-16 h-16 grayscale hover:grayscale-0 hover:scale-110 cursor-pointer transition-all duration-300" id="REACT" src="./src/img/icons/React.svg" alt="REACT">
+            <img class="w-16 h-16 grayscale hover:grayscale-0 hover:scale-110 cursor-pointer transition-all duration-300" id="SQL" src="./src/img/icons/SQL.svg" alt="SQL">
+            <img class="w-16 h-16 grayscale hover:grayscale-0 hover:scale-110 cursor-pointer transition-all duration-300" id="NODEJS" src="./src/img/icons/nodejs.svg" alt="NODEJS">
+          </div>
+
+          <div id="infoText" class="max-w-3xl mx-auto p-8 rounded-2xl bg-card border border-border shadow-sm min-h-[120px] flex items-center justify-center text-center italic text-lg leading-relaxed">
+            <span id="javascript" class="hidden">JavaScript é uma linguagem fundamental para o desenvolvimento web, permitindo interatividade dinâmica e aplicativos modernos.</span>
+            <span id="github" class="hidden">O GitHub é a principal plataforma de colaboração e controle de versão, essencial para o trabalho em equipe.</span>
+            <span id="java" class="hidden">Java é reconhecida por sua portabilidade e robustez, ideal para sistemas escaláveis de alto nível.</span>
+            <span id="python">Python destaca-se pela versatilidade e clareza, sendo a escolha líder para IA e processamento de dados.</span>
+            <span id="react" class="hidden">React permite construir interfaces de usuário dinâmicas e reutilizáveis com performance excepcional.</span>
+            <span id="sql" class="hidden">SQL é a linguagem universal para gerenciar e manipular bancos de dados relacionais com precisão.</span>
+            <span id="nodejs" class="hidden">Node.js traz a agilidade do JavaScript para o servidor, permitindo APIs e microsserviços ultrarrápidos.</span>
+          </div>
+
+          <div class="space-y-12">
+            <h2 class="text-3xl text-center">&lt;Skills Levels /&gt;</h2>
+            <div id="skills" class="flex flex-wrap justify-center gap-4">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
         </div>
       </section>
 
-      <footer
-        class="footer flex items-center justify-center w-full h-28 bg-[rgba(10,10,10,0.6)] mb-4"
-      >
-        <span class="text-center w-[90%]">
-          <strong>© 2023 ARP Dev Solutions CNPJ: 52.322.672/0001-17</strong>.
-          Todos os direitos reservados. Explore nossa página Trabalhos
-          Realizados para ver exemplos de projetos de sucesso que demonstram
-          nossa excelência em desenvolvimento e inovação.
-          <strong
-            ><a
-              href="https://github.com/AndersonPadovani"
-              class="text-color-text hover:underline"
-              >GITHUB</a
-            ></strong
-          >
-        </span>
-      </footer>
+      <!-- Works Section -->
+      <section id="secWorks" class="py-24">
+        <div class="container mx-auto px-6 space-y-16">
+          <div class="text-center space-y-4">
+            <h2 class="text-4xl lg:text-5xl">&lt;Portfolio /&gt;</h2>
+            <p class="text-muted-foreground max-w-2xl mx-auto">Projetos reais que demonstram compromisso com a qualidade e inovação.</p>
+          </div>
+          
+          <div id="errorGit" class="hidden text-destructive text-center p-8 border border-destructive/20 rounded-2xl bg-destructive/5 font-semibold">
+            Desculpa, não conseguimos buscar os repositórios no momento. Tente novamente mais tarde!
+          </div>
 
-      <a
-        id="btnGoTop"
-        href="#top"
-        class="flex items-center fixed bottom-5 right-5 font-bold text-xl text-slate-900 hover:scale-110 transition-all"
-      >
-        GoTop
-        <img
-          class="w-9 h-9 p-1 bg-color-text rounded-full ml-2"
-          src="./src/img/icons/goTop.svg"
-          alt="GoToTop"
-        />
-      </a>
+          <!-- Cards container -->
+          <div id="worksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+             <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
 
-      <script type="module" src="./dist/index.js"></script>
     </main>
+
+    <footer class="py-12 bg-muted/30 border-t border-border mt-20">
+      <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="space-y-2 text-center md:text-left">
+          <p class="font-bold text-lg">© 2024 ARP Dev Solutions</p>
+          <p class="text-xs text-muted-foreground">CNPJ: 52.322.672/0001-17 • Todos os direitos reservados.</p>
+        </div>
+        
+        <div class="flex gap-6 font-medium text-sm">
+          <a href="#secHome" class="hover:text-primary-500 transition-colors">Home</a>
+          <a href="#secTecnologic" class="hover:text-primary-500 transition-colors">Tecnologias</a>
+          <a href="#secWorks" class="hover:text-primary-500 transition-colors">Works</a>
+          <a href="https://github.com/AndersonPadovani" target="_blank" class="text-primary-600 font-bold hover:underline">GITHUB</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <a id="btnGoTop" href="#top" class="fixed bottom-8 right-8 p-4 bg-primary-600 text-white rounded-full shadow-2xl shadow-primary-500/40 hover:scale-110 hover:-translate-y-1 transition-all z-[100] hidden items-center justify-center">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </a>
+
+    <script type="module" src="./dist/index.js"></script>
   </body>
 </html>
