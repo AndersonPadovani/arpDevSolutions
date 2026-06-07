@@ -1,7 +1,23 @@
+@import './theme.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Base styles */
+html {
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+body {
+  @apply bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-body;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading font-bold;
+}
+
+/* Component styles */
 .errorGit {
   display: none;
 }

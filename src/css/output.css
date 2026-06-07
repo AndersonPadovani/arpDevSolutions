@@ -1,6 +1,64 @@
-/*
-! tailwindcss v3.4.11 | MIT License | https://tailwindcss.com
-*/
+/* CSS Variables for Light & Dark Theme */
+
+:root {
+  /* Color Palette - Light Theme (WCAG AA compliant) */
+  --color-primary: 211 100% 50%;
+  --color-secondary: 180 100% 50%;
+  --color-success: 142 76% 36%;
+  --color-error: 0 84% 60%;
+  --color-warning: 38 92% 50%;
+  --color-info: 217 91% 60%;
+  /* Background & Text - Light Theme */
+  --color-background: 0 0% 100%;
+  --color-surface: 210 40% 96%;
+  --color-text: 220 13% 20%;
+  --color-text-secondary: 220 9% 46%;
+  --color-border: 220 13% 91%;
+  /* Spacing Base Unit */
+  --spacing-base: 4px;
+  /* Typography */
+  --font-family-heading: 'Space Grotesk', sans-serif;
+  --font-family-body: 'Roboto', sans-serif;
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 200ms ease-in-out;
+}
+
+/* Dark Theme */
+
+html.dark {
+  --color-primary: 211 96% 62%;
+  --color-secondary: 180 100% 50%;
+  --color-success: 142 71% 45%;
+  --color-error: 0 93% 65%;
+  --color-warning: 38 92% 50%;
+  --color-info: 217 91% 60%;
+  /* Background & Text - Dark Theme */
+  --color-background: 220 13% 9%;
+  --color-surface: 220 13% 15%;
+  --color-text: 220 13% 96%;
+  --color-text-secondary: 220 9% 70%;
+  --color-border: 220 13% 25%;
+}
+
+/* Smooth transitions between themes */
+
+html {
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+body {
+  background-color: hsl(var(--color-background));
+  color: hsl(var(--color-text));
+  font-family: var(--font-family-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+  font-weight: bold;
+}
+
+/* ! tailwindcss v3.4.11 | MIT License | https://tailwindcss.com */
 
 /*
 1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
@@ -46,7 +104,7 @@ html,
   -o-tab-size: 4;
      tab-size: 4;
   /* 3 */
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   /* 4 */
   font-feature-settings: normal;
   /* 5 */
@@ -135,7 +193,7 @@ code,
 kbd,
 samp,
 pre {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: 'Courier New', 'Courier', monospace;
   /* 1 */
   font-feature-settings: normal;
   /* 2 */
@@ -562,6 +620,16 @@ video {
   width: 100%;
 }
 
+@media (min-width: 320px) {
+  .\!container {
+    max-width: 320px !important;
+  }
+
+  .container {
+    max-width: 320px;
+  }
+}
+
 @media (min-width: 640px) {
   .\!container {
     max-width: 640px !important;
@@ -569,6 +637,16 @@ video {
 
   .container {
     max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .\!container {
+    max-width: 768px !important;
+  }
+
+  .container {
+    max-width: 768px;
   }
 }
 
@@ -589,6 +667,16 @@ video {
 
   .container {
     max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .\!container {
+    max-width: 1536px !important;
+  }
+
+  .container {
+    max-width: 1536px;
   }
 }
 
@@ -689,6 +777,18 @@ video {
 
 .isolation-auto {
   isolation: auto;
+}
+
+.-z-dropdown {
+  z-index: -1000;
+}
+
+.-z-modal {
+  z-index: -1040;
+}
+
+.-z-tooltip {
+  z-index: -1070;
 }
 
 .float-start {
@@ -1832,7 +1932,7 @@ video {
 }
 
 .rounded-lg {
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
 }
 
 .rounded-b {
@@ -1851,8 +1951,8 @@ video {
 }
 
 .rounded-l-md {
-  border-top-left-radius: 0.375rem;
-  border-bottom-left-radius: 0.375rem;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
 }
 
 .rounded-r {
@@ -1861,8 +1961,8 @@ video {
 }
 
 .rounded-r-md {
-  border-top-right-radius: 0.375rem;
-  border-bottom-right-radius: 0.375rem;
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
 }
 
 .rounded-s {
@@ -1992,6 +2092,10 @@ video {
   background-color: rgb(93 173 226 / var(--tw-bg-opacity));
 }
 
+.bg-color-background-black {
+  background-color: #00000080;
+}
+
 .bg-color-text {
   --tw-bg-opacity: 1;
   background-color: rgb(67 140 189 / var(--tw-bg-opacity));
@@ -2000,10 +2104,6 @@ video {
 .bg-green-600 {
   --tw-bg-opacity: 1;
   background-color: rgb(22 163 74 / var(--tw-bg-opacity));
-}
-
-.bg-color-background-black {
-  background-color: #00000080;
 }
 
 .bg-\[url\(\'\.\.\/img\/icons\/copy\.png\'\)\] {
@@ -2240,7 +2340,6 @@ video {
 
 .text-4xl {
   font-size: 2.25rem;
-  line-height: 2.5rem;
 }
 
 .text-\[1\.5rem\] {
@@ -2249,17 +2348,14 @@ video {
 
 .text-lg {
   font-size: 1.125rem;
-  line-height: 1.75rem;
 }
 
 .text-sm {
   font-size: 0.875rem;
-  line-height: 1.25rem;
 }
 
 .text-xl {
   font-size: 1.25rem;
-  line-height: 1.75rem;
 }
 
 .font-black {
@@ -2359,6 +2455,11 @@ video {
 .text-red-500 {
   --tw-text-opacity: 1;
   color: rgb(239 68 68 / var(--tw-text-opacity));
+}
+
+.text-secondary {
+  --tw-text-opacity: 1;
+  color: hsl(var(--color-secondary) / var(--tw-text-opacity));
 }
 
 .text-slate-300 {
@@ -2758,6 +2859,34 @@ video {
   a-z-a--z0-9: \\-\\. $;
 }
 
+/* Base styles */
+
+html {
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+body {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --tw-text-opacity: 1;
+  color: rgb(15 23 42 / var(--tw-text-opacity));
+}
+
+body:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(2 6 23 / var(--tw-bg-opacity));
+  --tw-text-opacity: 1;
+  color: rgb(248 250 252 / var(--tw-text-opacity));
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+}
+
+/* Component styles */
+
 .errorGit {
   display: none;
 }
@@ -2765,6 +2894,48 @@ video {
 .infoActive {
   transform: scale(1.2);
   border-bottom: 2px solid var(--color-text-grafite);
+}
+
+@media (min-width: 640px) {
+  .sm\:container {
+    width: 100%;
+  }
+
+  @media (min-width: 320px) {
+    .sm\:container {
+      max-width: 320px;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .sm\:container {
+      max-width: 640px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .sm\:container {
+      max-width: 768px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .sm\:container {
+      max-width: 1024px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .sm\:container {
+      max-width: 1280px;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .sm\:container {
+      max-width: 1536px;
+    }
+  }
 }
 
 .hover\:scale-110:hover {
@@ -2800,6 +2971,10 @@ video {
 }
 
 @media (min-width: 640px) {
+  .sm\:underline {
+    text-decoration-line: underline;
+  }
+
   .phone\:flex {
     display: flex;
   }
@@ -2822,11 +2997,14 @@ video {
 
   .phone\:text-4xl {
     font-size: 2.25rem;
-    line-height: 2.5rem;
   }
 }
 
 @media (min-width: 1024px) {
+  .dark\:lg\:hover\:\[paint-order\:markers\]:hover:is(.dark *) {
+    paint-order: markers;
+  }
+
   .tablet\:flex-row {
     flex-direction: row;
   }
